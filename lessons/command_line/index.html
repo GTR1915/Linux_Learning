@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Command Line - Linux Learning</title>
+    <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="../../sidebar.css">
+    <script src="../../script.js" defer></script>
+    <style>
+        /* Main content area */
+        .lesson-content {
+            margin-left: 290px;
+            padding: 20px;
+            transition: margin-left 0.3s ease;
+        }
+        
+        /* When sidebar is collapsed */
+        .sidebar-collapsed .lesson-content {
+            margin-left: 20px;
+        }
+        
+        /* Current lesson highlight */
+        .current-lesson {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #3498db;
+        }
+        
+        @media (max-width: 768px) {
+            .lesson-content {
+                margin-left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar Toggle Button (visible on mobile) -->
+    <button class="sidebar-toggle" aria-label="Toggle sidebar">
+          <span class="hamburger"></span>
+    </button>
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <h3 class="sidebar-title">Command Line Lessons</h3>
+        
+        <div class="lesson-group">
+            <div class="lesson-group-title">
+                Introduction
+                <span class="toggle-icon">▼</span>
+            </div>
+            <ul class="lesson-list">
+                <li><a href="the_shell.html">1. The Shell</a></li>
+                <li><a href="pwd.html">2. pwd (Print Working Directory)</a></li>
+                <li><a href="cd.html">3. cd (Change Directory)</a></li>
+            </ul>
+        </div>
+        
+        <div class="lesson-group">
+            <div class="lesson-group-title">
+                Basic Commands
+                <span class="toggle-icon"></span>
+            </div>
+            <ul class="lesson-list">
+                <li><a href="ls.html">4. ls (List Directories)</a></li>
+                <li><a href="touch.html">5. touch</a></li>
+                <li><a href="file.html">6. file</a></li>
+                <li><a href="cat.html">7. cat</a></li>
+                <li><a href="less.html">8. less</a></li>
+            </ul>
+        </div>
+        
+        <div class="lesson-group">
+            <div class="lesson-group-title">
+                File Operations
+                <span class="toggle-icon">▼</span>
+            </div>
+            <ul class="lesson-list">
+                <li><a href="cp.html">10. cp (Copy)</a></li>
+                <li><a href="mv.html">11. mv (Move)</a></li>
+                <li><a href="mkdir.html">12. mkdir (Make Directory)</a></li>
+                <li><a href="rm.html">13. rm (Remove)</a></li>
+            </ul>
+        </div>
+        
+        <div class="lesson-group">
+            <div class="lesson-group-title">
+                Advanced Topics
+                <span class="toggle-icon">▼</span>
+            </div>
+            <ul class="lesson-list">
+                <li><a href="find.html">14. find</a></li>
+                <li><a href="help.html">15. help</a></li>
+                <li><a href="man.html">16. man</a></li>
+                <li><a href="whatis.html">17. whatis</a></li>
+                <li><a href="alias.html">18. alias</a></li>
+                <li><a href="exit.html">19. exit</a></li>
+            </ul>
+        </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="lesson-content">
+        <h1>Command Line Lessons</h1>
+        <p>Welcome to the Command Line section. Select a lesson from the sidebar to begin learning about Linux command line fundamentals.</p>
+        <p>The command line is a powerful tool that allows you to interact with your computer more efficiently than with graphical interfaces.</p>
+        
+        <div class="current-lesson">
+            <h2>Getting Started</h2>
+            <p>Begin with "The Shell" lesson to understand the basics of command line interfaces.</p>
+        </div>
+    </main>
+</body>
+</html>

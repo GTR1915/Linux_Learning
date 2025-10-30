@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Command Line Lessons</title>
+	<link rel="icon" href="data:,"> <!-- Prevents favicon 404 -->
+	<link rel="stylesheet" href="styles/main.css">
+	<link rel="stylesheet" href="styles/prism_light_theme.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+	<header class="header">
+			
+			<div class="logo">
+			<i class="fab fa-python"></i>
+			<h1>Command Line</h1>
+		</div>
+		<nav class="nav">
+			<ul>
+				<li><a href="#" onclick="window.history.back()"><i class="fas fa-arrow-left"></i></a></li>
+				<li><a href="#basics">Look up</a></li>
+				<li><a href="#ls"><code>ls</code></a></li>
+				<li><a href="#combination">Advanced Combination</a></li>
+				<li><a><button id="theme-toggle" class="theme-toggle">
+				<i class="fas fa-moon"></i>
+				</button></a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main class="container">
+		<section id="hero" class="hero">
+			<div class="hero-content">
+				<h2>Linux Commands</h2>
+				<p>From beginner to advanced concepts with practical examples and interactive exercises.</p>
+				<div class="cta-buttons">
+					<a href="#basics"><button class="btn primary" id="start-learning">Start Learning</button></a>
+					<a href="#basics"><button class="btn primary" id="start-learning">View Examples</button></a>
+				</div>
+			</div>
+			<div class="hero-image">
+				<div class="code-window">
+					<div class="window-header">
+						<span class="dot red"></span>
+						<span class="dot yellow"></span>
+						<span class="dot green"></span>
+					</div>
+					<pre><code class="language-bash"># -------------------------------
+#   WHY LEARN LINUX COMMANDS?
+# -------------------------------
+
+1. With great commands comes great power.
+2. GUI clicks make you a user. CLI makes you a wizard.
+3. Fastest way to do anything? Probably a Linux command.
+4. Hackers, DevOps, and scientists speak in terminals.
+</code></pre>
+				</div>
+			</div>
+		</section>
+
+
+		<section id="basics" class="section">
+			<h2><i class="fas fa-bolt"></i> Lets, Look up!</h2>
+			
+			<div class="card">
+				<h3>Crazy Examples!</h3>
+				<pre><code class="language-python">telnet towel.blinkenlights.nl  # Star Wars Movie in ASCII Art (Requires Telnet)
+googler -n 3 "learn linux commands"  # Google search from CLI
+pkg install cmatrix -y && cmatrix -b -u 3  # Matrix Rain Effect</code></pre>
+				<span><i>To abort any Linux command in between press</span>
+				<button class="btn small"><code>Ctrl+C</code></i></button>
+			</div>
+		</section>
+		
+
+
+		<section id="ls" class="section">
+			<h2><i class="fas fa-terminal"></i> Linux/Bash Commands <code>ls</code></h2>
+			<div class="hero-image">
+				<div class="code-window">
+					<div class="window-header">
+						<span style="color: white;"><b>Syntax of <code>ls</code></b></span>
+					</div>
+					<pre><code class="language-bash">ls [options] [directory/file]</code></pre>
+				</div>
+			</div>
+			<p><br>→Without any arguments, <code>ls</code> lists files and directories in the current working directory.</p>
+			
+			<h3>Powerful Features of <code>ls</code></h3>
+
+			<h4>1. Detailed Listing (<code>-l</code>):</h4>
+			<p>Shows permissions, owner, group, size, and modification time.</p>
+			<pre><code class="language-bash">ls -l</code></pre>
+			<h5>Output</h5>
+			<pre><code class="language-bash">-rw-r--r-- 1 user group 1024 Aug  8 10:00 file.txt
+drwxr-xr-x 2 user group 4096 Aug  8 09:00 dir</code></pre>
+
+			<h4>2. Show Hidden Files (<code>-a</code>):</h4>
+			<p>Lists all files, including hidden ones (starting with <code>.</code>).</p>
+			<pre><code class="language-bash">ls -a</code></pre>
+			<h5>Output</h5>
+			<pre><code class="language-bash">.
+..
+file.txt
+.dir_hidden
+.bashrc</code></pre>
+
+			<h4>3. Human-Readable File Sizes (<code>-h</code>):</h4>
+			<p>Displays sizes in KB, MB, or GB for better readability.</p>
+			<pre><code class="language-bash">ls -lh</code></pre>
+			<h5>Output</h5>
+			<pre><code class="language-bash">-rw-r--r-- 1 user group 1.0K Aug  8 10:00 file.txt
+drwxr-xr-x 2 user group 4.0K Aug  8 09:00 dir</code></pre>
+
+			<h4>4. Sort Files by Modification Time (<code>-t</code>):</h4>
+			<p>Useful for finding recently modified files.</p>
+			<pre><code class="language-bash">ls -lt</code></pre>
+			<h5>Output</h5>
+			<pre><code class="language-bash">-rw-r--r-- 1 user group 1024 Aug  8 12:00 newest.txt
+-rw-r--r-- 1 user group 1024 Aug  8 10:00 file.txt
+drwxr-xr-x 2 user group 4096 Aug  8 09:00 dir</code></pre>
+
+			<h4>5. Reverse Sort Order (<code>-r</code>):</h4>
+			<p>Reverses the default or specified sorting.</p>
+			<pre><code class="language-bash">ls -lr  # Reverse alphabetical
+ls -ltr # Oldest files first</code></pre>
+			<h5>Output</h5>
+			<pre><code class="language-bash">drwxr-xr-x 2 user group 4096 Aug  8 09:00 dir
+-rw-r--r-- 1 user group 1024 Aug  8 10:00 file.txt
+-rw-r--r-- 1 user group 1024 Aug  8 12:00 newest.txt</code></pre>
+
+			<h4>6. Display Inode Numbers (<code>-i</code>):</h4>
+			<p>Shows the inode (index node) number, useful for debugging.</p>
+			<pre><code class="language-bash">ls -i</code></pre>
+			<h5>Output</h5>
+			<pre><code class="language-bash">12345 file.txt
+67890 dir</code></pre>
+
+			<h4>7. Recursive Listing (<code>-R</code>):</h4>
+			<p>Lists files recursively in subdirectories.</p>
+			<pre><code class="language-bash">ls -R</code></pre>
+			<h5>Output</h5>
+			<pre><code class="language-bash">.:
+file.txt  dir
+
+./dir:
+subfile.txt</code></pre>
+
+			<h4>8. Classify Files with Symbols (<code>-F</code>):</h4>
+			<p>Appends symbols to indicate file types (<code>/</code> for directories, <code>*</code> for executables).</p>
+			<pre><code class="language-bash">ls -F</code></pre>
+			<h5>Output</h5>
+			<pre><code class="language-bash">file.txt  dir/  script*</code></pre>
+
+			<h4>9. List Files in a Single Column (<code>-1</code>):</h4>
+			<p>Useful for scripting and processing filenames.</p>
+			<pre><code class="language-bash">ls -1</code></pre>
+			<h5>Output</h5>
+			<pre><code class="language-bash">file.txt
+dir
+script.sh</code></pre>
+
+			<h4>10. Display File Type & Color (<code>--color</code>):</h4>
+			<p>Shows files in different colors based on type.</p>
+			<pre><code class="language-bash">ls --color=auto</code></pre>
+			<h5>Note</h5>
+			<p>Output is terminal-dependent (colored).</p>
+
+			<h4>11. Sort by File Size (<code>-S</code>):</h4>
+			<p>Lists files from largest to smallest.</p>
+			<pre><code class="language-bash">ls -lS</code></pre>
+			<h5>Output</h5>
+			<pre><code class="language-bash">-rw-r--r-- 1 user group 4096 Aug  8 09:00 largefile.txt
+-rw-r--r-- 1 user group 1024 Aug  8 10:00 file.txt</code></pre>
+
+			<h4>12. List Only Directories (<code>-d */</code>):</h4>
+			<p>Filters to show only directories.</p>
+			<pre><code class="language-bash">ls -d */</code></pre>
+			<h5>Output</h5>
+			<pre><code class="language-bash">dir1/
+dir2/</code></pre>
+
+			<h4>13. Custom Formatting (<code>--format</code>):</h4>
+			<p>Displays output in comma-separated or other formats.</p>
+			<pre><code class="language-bash">ls --format=comma</code></pre>
+			<h5>Output</h5>
+			<pre><code class="language-bash">file.txt, dir, script.sh</code></pre>
+
+			<h4>14. Show Author (<code>--author</code>):</h4>
+			<p>Displays the author of files (if available).</p>
+			<pre><code class="language-bash">ls --author -l</code></pre>
+			<h5>Output</h5>
+			<pre><code class="language-bash">-rw-r--r-- 1 user group 1024 Aug  8 10:00 file.txt (author: john)</code></pre>
+
+			<h4>15. Ignore Certain Files (<code>--hide</code> or <code>-I</code>):</h4>
+			<p>Excludes files matching a pattern.</p>
+			<pre><code class="language-bash">ls --hide=*.txt
+ls -I "*.txt"</code></pre>
+			<h5>Output</h5>
+			<pre><code class="language-bash">dir  script.sh</code></pre>
+		</section>
+
+		<section id="combination" class="section">
+			<h3>Advanced Combinations:</h3>
+			<p><strong>List all files sorted by size (human-readable, reverse order):</strong></p>
+			<pre><code class="language-bash">ls -lhSr</code></pre>
+
+			<p><strong>Find the latest modified file:</strong></p>
+			<pre><code class="language-bash">ls -t | head -1</code></pre>
+
+			<p><strong>Count files in a directory:</strong></p>
+			<pre><code class="language-bash">ls | wc -l</code></pre>
+
+			<p><strong>List files with absolute paths:</strong></p>
+			<pre><code class="language-bash">ls -d $PWD/*</code></pre>
+
+			<h4>Pro Tip:</h4>
+			<p>Add this to <code>~/.bashrc</code> for shortcuts:</p>
+			<pre><code class="language-bash">alias ll='ls -lah'
+alias lt='ls -ltrh'</code></pre>
+		</section>
+	</main>
+	
+	<footer class="footer">
+	        <div class="footer-content">
+	            <div class="footer-logo">
+	                <i class="fab fa-python"></i>
+	                <span>Pythonista's Guide</span>
+	            </div>
+	            <div class="footer-links">
+	                <a href="">About</a>
+	                <a href="#">Resources</a>
+	                <a href="#">Contact</a>
+	                <a href="#">Contribute</a>
+	            </div>
+	            <div class="social-links">
+	                <a href="#"><i class="fab fa-github"></i></a>
+	                <a href="#"><i class="fab fa-twitter"></i></a>
+	                <a href="#"><i class="fab fa-discord"></i></a>
+	            </div>
+	        </div>
+	        <div class="copyright">
+	            <p>&copy; 2023 Pythonista's Guide. All code examples are MIT licensed.</p>
+	        </div>
+	    </footer>
+	
+	<script src="scripts/prism.js"></script>
+	<script src="scripts/main.js"></script>
+</body>
+</html>

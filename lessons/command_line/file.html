@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Command Line Lessons</title>
+	<link rel="icon" href="data:,"> <!-- Prevents favicon 404 -->
+	<link rel="stylesheet" href="styles/main.css">
+	<link rel="stylesheet" href="styles/prism_light_theme.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+	<header class="header">
+			
+			<div class="logo">
+			<i class="fab fa-python"></i>
+			<h1>Command Line</h1>
+		</div>
+		<nav class="nav">
+			<ul>
+				<li><a href="#" onclick="window.history.back()"><i class="fas fa-arrow-left"></i></a></li>
+				<li><a href="#basics">Look up</a></li>
+				<li><a href="#page_content_starting"><code>pwd</code></a></li>
+				<li><a><button id="theme-toggle" class="theme-toggle">
+				<i class="fas fa-moon"></i>
+				</button></a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main class="container">
+		<section id="hero" class="hero">
+			<div class="hero-content">
+				<h2>Linux Commands</h2>
+				<p>From beginner to advanced concepts with practical examples and interactive exercises.</p>
+				<div class="cta-buttons">
+					<a href="#basics"><button class="btn primary" id="start-learning">Start Learning</button></a>
+					<a href="#basics"><button class="btn primary" id="start-learning">View Examples</button></a>
+				</div>
+			</div>
+			<div class="hero-image">
+				<div class="code-window">
+					<div class="window-header">
+						<span class="dot red"></span>
+						<span class="dot yellow"></span>
+						<span class="dot green"></span>
+					</div>
+					<pre><code class="language-bash"># -------------------------------
+#   WHY LEARN LINUX COMMANDS?
+# -------------------------------
+
+1. With great commands comes great power.
+2. GUI clicks make you a user. CLI makes you a wizard.
+3. Fastest way to do anything? Probably a Linux command.
+4. Hackers, DevOps, and scientists speak in terminals.
+</code></pre>
+				</div>
+			</div>
+		</section>
+
+		<section id="basics" class="section">
+			<h2><i class="fas fa-bolt"></i> Lets, Look up!</h2>
+			
+			<div class="card">
+				<h3>Crazy Examples!</h3>
+				<pre><code class="language-python">telnet towel.blinkenlights.nl  # Star Wars Movie in ASCII Art (Requires Telnet)
+googler -n 3 "learn linux commands"  # Google search from CLI
+pkg install cmatrix -y && cmatrix -b -u 3  # Matrix Rain Effect</code></pre>
+				<span><i>To abort any Linux command in between press</span>
+				<button class="btn small"><code>Ctrl+C</code></i></button>
+			</div>
+		</section>
+		
+
+
+		<section id="page_content_starting" class="section">
+			<h2><i class="fas fa-terminal"></i> Linux/Bash Commands <code>file</code></h2>
+			<div class="hero-image">
+				<div class="code-window">
+					<div class="window-header">
+						<span style="color: white;"><b>Syntax of <code>file</code></b></span>
+					</div>
+					<pre><code class="language-bash">file [options] [Files]</code></pre>
+				</div>
+			</div>
+			<p><br>The <code>file</code> command in Linux is a powerful utility used to <strong>determine file types</strong> by analyzing their content (not just extensions).</p>
+  <h3> Here's why it's essential and how to use it:</h3>
+
+  <h4>1. Identify File Types (Beyond Extensions)</h4>
+  <pre><code class="language-bash">file filename</code></pre>
+  <p>- Detects file type (e.g., text, binary, archive, image) <strong>regardless of its extension</strong>.</p>
+  <p>Example:</p>
+  <pre><code class="language-bash">file example.pdf    # Output: example.pdf: PDF document, version 1.4
+file script.sh      # Output: script.sh: Bourne-Again shell script, ASCII text executable</code></pre>
+
+  <h4>2. Analyze Multiple Files at Once</h4>
+  <pre><code class="language-bash">file file1.txt file2.jpg /bin/ls</code></pre>
+  <p>- Checks multiple files in one command.</p>
+  <p>Output:</p>
+  <pre><code class="language-bash">file1.txt: ASCII text
+file2.jpg: JPEG image data, EXIF standard
+/bin/ls:   ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, stripped</code></pre>
+
+  <h4>3. Show Brief Output (<code>-b</code> Flag)</h4>
+  <pre><code class="language-bash">file -b filename</code></pre>
+  <p>- Omits filenames for cleaner output (useful in scripts):</p>
+  <pre><code class="language-bash">file -b script.sh  # Output: Bourne-Again shell script, ASCII text executable</code></pre>
+
+  <h4>4. Force Interpretation as a Specific Type (<code>-k</code> Flag)</h4>
+  <pre><code class="language-bash">file -k filename</code></pre>
+  <p>- Continues analysis even after the first match (e.g., detects multiple possible types).</p>
+  <p>Example:</p>
+  <pre><code class="language-bash">file -k encrypted_file  # Might show: data, ASCII text, or custom binary</code></pre>
+
+  <h4>5. Read Files from a List (<code>-f</code> Flag)</h4>
+  <pre><code class="language-bash">file -f file_list.txt</code></pre>
+  <p>- Processes files listed in <code>file_list.txt</code> (one per line). Useful for bulk analysis.</p>
+
+  <h4>6. Detect Symbolic Links (<code>-L</code> Flag)</h4>
+  <pre><code class="language-bash">file -L /path/to/link</code></pre>
+  <p>- Resolves symbolic links and analyzes the target file instead.</p>
+
+  <h4>7. Show MIME Type (<code>-i</code> Flag)</h4>
+  <pre><code class="language-bash">file -i filename</code></pre>
+  <p>- Outputs MIME type (e.g., for HTTP headers or APIs):</p>
+  <pre><code class="language-bash">file -i image.png  # Output: image.png: image/png; charset=binary</code></pre>
+
+  <h4>Why is <code>file</code> Powerful?</h4>
+  <p>- <strong>Security</strong>: Identifies disguised files (e.g., a <code>.jpg</code> that's actually a shell script).</p>
+  <p>- <strong>Scripting</strong>: Automates file handling based on type.</p>
+  <p>- <strong>Forensics</strong>: Detects file formats without relying on metadata.</p>
+
+  <h4>Example Use Cases</h4>
+  <p>1. <strong>Check if a file is executable</strong>:</p>
+  <pre><code class="language-bash">file /bin/bash  # Output confirms it's an executable</code></pre>
+  <p>2. <strong>Audit a directory for suspicious files</strong>:</p>
+  <pre><code class="language-bash">file /downloads/*</code></pre>
+  <p>3. <strong>Filter files by type in scripts</strong>:</p>
+  <pre><code class="language-bash">if [[ $(file -b "$1") == *"ASCII text"* ]]; then
+  echo "Valid text file!"
+fi</code></pre>
+
+		</section>
+	</main>
+	
+	<footer class="footer">
+	        <div class="footer-content">
+	            <div class="footer-logo">
+	                <i class="fab fa-python"></i>
+	                <span>Pythonista's Guide</span>
+	            </div>
+	            <div class="footer-links">
+	                <a href="">About</a>
+	                <a href="#">Resources</a>
+	                <a href="#">Contact</a>
+	                <a href="#">Contribute</a>
+	            </div>
+	            <div class="social-links">
+	                <a href="#"><i class="fab fa-github"></i></a>
+	                <a href="#"><i class="fab fa-twitter"></i></a>
+	                <a href="#"><i class="fab fa-discord"></i></a>
+	            </div>
+	        </div>
+	        <div class="copyright">
+	            <p>&copy; 2023 Pythonista's Guide. All code examples are MIT licensed.</p>
+	        </div>
+	    </footer>
+	
+	<script src="scripts/prism.js"></script>
+	<script src="scripts/main.js"></script>
+</body>
+</html>

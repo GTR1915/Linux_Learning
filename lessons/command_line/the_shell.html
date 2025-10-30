@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>The Shell</title>
+    <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+    <header>
+        <h1>The Shell</h1>
+        <nav>
+            <a href="../../">Home</a> > 
+            <a href="../">Command Line</a>
+        </nav>
+    </header>
+    
+    <aside class="lesson-nav">
+        <h3>Lessons</h3>
+        <ul>
+            <li class="active"><a href="the_shell.html">1. The Shell</a></li>
+            <li><a href="pwd.html">2. pwd</a></li>
+            <!-- Other lessons -->
+        </ul>
+    </aside>
+    
+    <main class="lesson-content">
+        <article>
+            <p>The world is your oyster, or really the shell is your oyster. What is the shell? The shell is basically a program that takes your commands from the keyboard and sends them to the operating system to perform. If you've ever used a GUI, you've probably seen programs such as "Terminal" or "Console" - these are just programs that launch a shell for you.</p>
+            
+            <p>Throughout this entire course we will be learning about the wonders of the shell.</p>
+            
+            <p>In this course we will use the shell program <strong>bash</strong> (Bourne Again shell), almost all Linux distributions will default to the bash shell. There are other shells available such as ksh, zsh, tsch, but we won't get into any of those.</p>
+            
+            <h2>Let's jump right in!</h2>
+            <p>Depending on the distribution your shell prompt might change, but for the most part it should adhere to the following format:</p>
+            
+            <pre>username@hostname:current_directory
+pete@icebox:/home/pete $</pre>
+            
+            <p>Notice the $ at the end of the prompt? Different shells will have different prompts, in our case the $ is for a normal user using Bash, Bourne or Korn shell, you don't add the prompt symbol when you type the command, just know that it's there.</p>
+            
+            <h2>First Command: echo</h2>
+            <p>Let's start with a simple command, <code>echo</code>. The echo command just prints out the text arguments to the display.</p>
+            
+            <pre>$ echo Hello World</pre>
+        </article>
+        
+        <nav class="lesson-nav-bottom">
+            <a href="../" class="btn">Back to Command Line</a>
+            <a href="pwd.html" class="btn">Next: pwd</a>
+        </nav>
+    </main>
+</body>
+</html>

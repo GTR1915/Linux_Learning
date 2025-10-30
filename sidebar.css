@@ -1,0 +1,180 @@
+/* Sidebar Styles */
+.sidebar {
+    width: 250px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: #f4f4f4;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+    z-index: 1000;
+}
+
+.sidebar-toggle {
+    position: fixed;
+    left: 10px;
+    top: 10px;
+    z-index: 1001;
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: none;
+}
+
+.sidebar-title {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.lesson-group {
+    margin-bottom: 15px;
+}
+
+.lesson-group-title {
+    font-weight: bold;
+    cursor: pointer;
+    padding: 8px;
+    background: #ddd;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.toggle-icon {
+    font-size: 12px;
+    transition: transform 0.3s;
+}
+
+.lesson-group-title.collapsed .toggle-icon {
+    transform: rotate(-90deg);
+}
+
+.lesson-list {
+    list-style: none;
+    padding-left: 15px;
+    display: block;
+}
+
+.lesson-list.collapsed {
+    display: none;
+}
+
+.lesson-list li {
+    margin-bottom: 5px;
+}
+
+.lesson-list a {
+    display: block;
+    padding: 6px 8px;
+    color: #333;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.lesson-list a:hover {
+    background: #ddd;
+}
+
+.lesson-list a.active {
+    background: #3498db;
+    color: white;
+}
+
+.toggle-icon {
+    /* Remove the text content */
+    font-size: 0;
+    /* Add the arrow using CSS */
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 5px solid #333;
+    transition: transform 0.3s;
+    margin-left: 10px;
+}
+
+.lesson-group-title.collapsed .toggle-icon {
+    transform: rotate(-90deg);
+}
+
+.hamburger {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: white;
+    position: relative;
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 2px;
+    background: white;
+    left: 0;
+}
+
+.hamburger::before {
+    top: -6px;
+}
+
+.hamburger::after {
+    top: 6px;
+}
+
+.sidebar-toggle {
+    /* Keep your existing button styles */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Remove any text content */
+    font-size: 0;
+    padding: 12px;
+}
+
+/* Hamburger Menu Animation */
+.sidebar-toggle .hamburger {
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.sidebar-toggle .hamburger::before,
+.sidebar-toggle .hamburger::after {
+    transition: all 0.3s ease;
+}
+
+.sidebar-toggle.active .hamburger {
+    background: transparent;
+}
+
+.sidebar-toggle.active .hamburger::before {
+    transform: rotate(45deg) translate(4px, 4px);
+}
+.sidebar-toggle.active .hamburger::after {
+    transform: rotate(-45deg) translate(4px, -4px);
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .sidebar-collapsed .sidebar {
+        transform: translateX(0);
+    }
+    
+    .sidebar-toggle {
+        display: block;
+    }
+}

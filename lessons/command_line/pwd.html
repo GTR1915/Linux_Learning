@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Command Line Lessons</title>
+	<link rel="icon" href="data:,"> <!-- Prevents favicon 404 -->
+	<link rel="stylesheet" href="styles/main.css">
+	<link rel="stylesheet" href="styles/prism_light_theme.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+	<header class="header">
+			
+			<div class="logo">
+			<i class="fab fa-python"></i>
+			<h1>Command Line</h1>
+		</div>
+		<nav class="nav">
+			<ul>
+				<li><a href="#" onclick="window.history.back()"><i class="fas fa-arrow-left"></i></a></li>
+				<li><a href="#basics">Look up</a></li>
+				<li><a href="#page_content_starting"><code>pwd</code></a></li>
+				<li><a><button id="theme-toggle" class="theme-toggle">
+				<i class="fas fa-moon"></i>
+				</button></a></li>
+			</ul>
+		</nav>
+	</header>
+
+	<main class="container">
+		<section id="hero" class="hero">
+			<div class="hero-content">
+				<h2>Linux Commands</h2>
+				<p>From beginner to advanced concepts with practical examples and interactive exercises.</p>
+				<div class="cta-buttons">
+					<a href="#basics"><button class="btn primary" id="start-learning">Start Learning</button></a>
+					<a href="#basics"><button class="btn primary" id="start-learning">View Examples</button></a>
+				</div>
+			</div>
+			<div class="hero-image">
+				<div class="code-window">
+					<div class="window-header">
+						<span class="dot red"></span>
+						<span class="dot yellow"></span>
+						<span class="dot green"></span>
+					</div>
+					<pre><code class="language-bash"># -------------------------------
+#   WHY LEARN LINUX COMMANDS?
+# -------------------------------
+
+1. With great commands comes great power.
+2. GUI clicks make you a user. CLI makes you a wizard.
+3. Fastest way to do anything? Probably a Linux command.
+4. Hackers, DevOps, and scientists speak in terminals.
+</code></pre>
+				</div>
+			</div>
+		</section>
+		<table style="border-collapse: collapse; width: 100%;">
+  <tr>
+    <th style="text-align: left; border-bottom: 1px solid #ddd; padding: 8px;">Shortcut</th>
+    <th style="text-align: left; border-bottom: 1px solid #ddd; padding: 8px;">Meaning</th>
+    <th style="text-align: left; border-bottom: 1px solid #ddd; padding: 8px;">Example</th>
+  </tr>
+  <tr>
+    <td style="padding: 8px;"><code class="tb-code-color">./</code></td>
+    <td style="padding: 8px;">Current directory</td>
+    <td style="padding: 8px;"><code class="tb-code-color">cd ./subdir</code></td>
+  </tr>
+  <tr>
+    <td style="border-top: 1px solid #ddd; padding: 8px;"><code class="tb-code-color">..</code></td>
+    <td style="border-top: 1px solid #ddd; padding: 8px;">Parent directory</td>
+    <td style="border-top: 1px solid #ddd; padding: 8px;"><code class="tb-code-color">cd ..</code></td>
+  </tr>
+  <tr>
+    <td style="border-top: 1px solid #ddd; padding: 8px;"><code class="tb-code-color">~</code></td>
+    <td style="border-top: 1px solid #ddd; padding: 8px;">Home directory</td>
+    <td style="border-top: 1px solid #ddd; padding: 8px;"><code class="tb-code-color">cd ~</code></td>
+  </tr>
+  <tr>
+    <td style="border-top: 1px solid #ddd; padding: 8px;"><code class="tb-code-color">-</code></td>
+    <td style="border-top: 1px solid #ddd; padding: 8px;">Previous directory</td>
+    <td style="border-top: 1px solid #ddd; padding: 8px;"><code class="tb-code-color">cd -</code></td>
+  </tr>
+</table>
+
+		<section id="basics" class="section">
+			<h2><i class="fas fa-bolt"></i> Lets, Look up!</h2>
+			
+			<div class="card">
+				<h3>Crazy Examples!</h3>
+				<pre><code class="language-python">telnet towel.blinkenlights.nl  # Star Wars Movie in ASCII Art (Requires Telnet)
+googler -n 3 "learn linux commands"  # Google search from CLI
+pkg install cmatrix -y && cmatrix -b -u 3  # Matrix Rain Effect</code></pre>
+				<span><i>To abort any Linux command in between press</span>
+				<button class="btn small"><code>Ctrl+C</code></i></button>
+			</div>
+		</section>
+		
+
+
+		<section id="page_content_starting" class="section">
+			<h2><i class="fas fa-terminal"></i> Linux/Bash Commands <code>pwd</code></h2>
+			<div class="hero-image">
+				<div class="code-window">
+					<div class="window-header">
+						<span style="color: white;"><b>Syntax of <code>pwd</code></b></span>
+					</div>
+					<pre><code class="language-bash">pwd [options]</code></pre>
+				</div>
+			</div>
+			<p><br>The pwd command in Linux is a simple yet powerful tool used to print the current working directory. It displays the full path of the directory you are currently in, starting from the root (<code>/</code>).</p>
+			
+			<h3>More about <code>pwd</code></h3>
+
+			<h3>1. What is a Symbolic Link?</h3>
+			<p>A <b>symbolic link</b> (or symlink) is like a shortcut in Linu/Unix. It points to another file or directory but has its own name and path.</p>
+			<h4>Example:</h4>
+			<pre><code class="language-bash">ln -s /original/directory  /path/to/symlink</code></pre>
+			<p>Here, <code>/path/to/symlink</code> is just a "pointer" to <code>/original/directory</code>.</p>
+			
+			
+			<h3>2. Physical Path (<code>pwd -P</code>) vs. Logical Path (<code>pwd -L</code>)</h3>
+			<p>When you use <code>pwd</code>, it can behave differently depending on whether symlinks are involved:</p>
+			
+			<h4>→Logical Path (<code>pwd -L</code> or just <code>pwd</code>)</h4>
+			<p>Shows the path <strong>as you see it</strong>, including symlinks.</p>
+			<p><strong>Example</strong>:</p>
+			<pre><code class="language-bash">$ cd /home/user/link
+$ pwd -L
+/home/user/link  # Retains the symlink name</code></pre>
+			<p><em>(This is the <strong>default behavior</strong> of <code>pwd</code>.)</em></p>
+			
+			<h4>→Physical Path (<code>pwd -P</code>)</h4>
+			<p>Resolves all symlinks and shows the <strong>actual (physical) path</strong>.</p>
+			<p><strong>Example</strong>:</p>
+			<pre><code class="language-bash">$ cd /home/user/link
+$ pwd -P
+/real/path  # Ignores symlinks, shows true location</code></pre>
+			
+			<h3>3. Why Does This Matter?</h3>
+			<p>- <strong>Avoiding Confusion</strong>:<br>
+			If scripts depend on exact paths (e.g., backups), <code>pwd -P</code> ensures you're referencing the <strong>real</strong> location.</p>
+			<p>- <strong>Debugging</strong>:<br>
+			If a symlink is broken, <code>pwd -P</code> reveals where the link <em>should</em> point.</p>
+			
+			<h3>4. Practical Example</h3>
+			<p>Let's create a symlink and test <code>pwd</code>:</p>
+			<pre><code class="language-bash">mkdir /tmp/real_dir
+ln -s /tmp/real_dir /tmp/fake_dir  # Create symlink
+cd /tmp/fake_dir</code></pre>
+			
+			<p>Now compare:</p>
+			<pre><code class="language-bash">$ pwd      # Logical (default)
+/tmp/fake_dir
+
+$ pwd -P   # Physical
+/tmp/real_dir</code></pre>
+			
+
+		</section>
+	</main>
+	
+	<footer class="footer">
+	        <div class="footer-content">
+	            <div class="footer-logo">
+	                <i class="fab fa-python"></i>
+	                <span>Pythonista's Guide</span>
+	            </div>
+	            <div class="footer-links">
+	                <a href="">About</a>
+	                <a href="#">Resources</a>
+	                <a href="#">Contact</a>
+	                <a href="#">Contribute</a>
+	            </div>
+	            <div class="social-links">
+	                <a href="#"><i class="fab fa-github"></i></a>
+	                <a href="#"><i class="fab fa-twitter"></i></a>
+	                <a href="#"><i class="fab fa-discord"></i></a>
+	            </div>
+	        </div>
+	        <div class="copyright">
+	            <p>&copy; 2023 Pythonista's Guide. All code examples are MIT licensed.</p>
+	        </div>
+	    </footer>
+	
+	<script src="scripts/prism.js"></script>
+	<script src="scripts/main.js"></script>
+</body>
+</html>
